@@ -39,6 +39,11 @@
 <!-- Favicon -->
 <link rel="icon" href="https://yourwebsite.com/favicon.ico" type="image/x-icon">
 <script>
+  const grid = document.querySelector('.photo-grid');
+grid.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  grid.scrollLeft += e.deltaY;
+});
 document.addEventListener("DOMContentLoaded", () => {
   const videos = document.querySelectorAll(".tiktok-grid blockquote");
   const io = new IntersectionObserver((entries) => {
@@ -57,9 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
   videos.forEach(v => io.observe(v));
 });
 </script>
-
-<
-
 <!-- Optional: floating bubbles or footer -->
 
 <!-- Schema Markup (JSON-LD for SEO) -->
@@ -84,6 +86,63 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </script>
   <style>
+.photo-section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.photo-section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #fff;
+}
+
+.photo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.photo-card {
+  position: relative;
+  min-width: 200px;
+  max-width: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  margin-bottom: 20px;
+}
+
+.photo-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.photo-card img {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 0;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  display: flex;
+  justify-content: space-around;
+  font-size: 14px;
+}
+
 .tiktok-section {
   padding: 60px 20px;
   text-align: center;
@@ -734,30 +793,41 @@ footer {
 <div class="bubble" style="width: 80px; height: 80px; left: 80%; animation-duration: 22s;"></div>
 <div class="bubble" style="width: 60px; height: 60px; left: 30%; animation-duration: 30s;"></div>
 
-<section class="tiktok-section">
-
-  <h1>Our TikTok Videos</h1>
-
-<div class="tiktok-grid">
-  <div class="tiktok-wrapper">
-    <blockquote class="tiktok-embed"
-      cite="https://www.tiktok.com/@dminz0/video/7535930621261057287" 
-      data-video-id="7535930621261057287" 
-      data-autoplay="true" data-mute="true">
-      <section></section>
-    </blockquote>
+<!-- Paste new Photo Section here -->
+<section class="photo-section">
+  <h2>Forward always forward</h2>
+  <div class="photo-grid">
+    <div class="photo-card"><img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t51.75761-15/496110255_18019909265700729_8329811326195608131_n.webp?stp=dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHNU8oNX8ky34K4uOTGLngcaronElq0dJxquicSWrR0nNHH0G2aRfSrUFUwKiTo6PW4DkCBK4Zor_rWrcZ-AuYu&_nc_ohc=AHarEVfzUswQ7kNvwGL2hWZ&_nc_oc=AdkXl83AItndKWh3AFIbsK0zEnwfYq31M1LgaDgQg9c6DWqK3GddLwpKTgjj4jhDRNs&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=CCIFdYsTsvK7t6WN0yHm8A&oh=00_AfaNY44urciUk3fuh70IwyfOG7_2_wtsLnQrRVxXhgpN9Q&oe=68D371FA" alt="Photo 1">
+      <div class="photo-overlay"><span>❤️ 120</span><span>💬 45</span><span>👍 90</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb3-2.fna.fbcdn.net/v/t51.82787-15/529828926_18030428567700729_3339650846940489261_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGsVndbIyqQATKAu09CVx8KhVQkXoeBaRCFVCReh4FpEByIEYhDU9EA200WIdzY7-jICinVeEUOsm6DAwlUCuuJ&_nc_ohc=_bJ1mLpEIGQQ7kNvwGM0xgY&_nc_oc=Adl_7dW2pA6zeN_qVkZrHZae7du48kM_QNtyMtkg_mHUeBIzQHBoWacEcK1c5RduBtc&_nc_zt=23&_nc_ht=scontent.fcmb3-2.fna&_nc_gid=i5aavdLqZEg4T2h0fijc5A&oh=00_AfbxQ3DeULfquXzKXlPZ7GNO60VWd4K-vMmVpCxnX3nL5w&oe=68D37512" alt="Photo 2">
+      <div class="photo-overlay"><span>❤️ 85</span><span>💬 32</span><span>👍 60</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb3-2.fna.fbcdn.net/v/t51.82787-15/543701149_18034356203700729_6689605253628202144_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFFMcAhpddrRqC1j63jnNhYSDd_VIYF3etIN39UhgXd62odXU2JsSXZEtzRo48TOHvO4y4eFoFv8KfKyhR_eMDo&_nc_ohc=ndRjdLvw6KUQ7kNvwGI4dib&_nc_oc=AdnCdK0jo9-6S42s9xcYI5vGUA5bzGAg7lzRE_gagdCs629qv7eJiuWvegMz95tLD5k&_nc_zt=23&_nc_ht=scontent.fcmb3-2.fna&_nc_gid=xMILxhPgpCMPld-dKnSsaw&oh=00_AfbrH0fZ6NFGSzLYlGHsdwB74WCk8FbV1tzRRbBDoUDkhw&oe=68D3A561" alt="Photo 3">
+      <div class="photo-overlay"><span>❤️ 102</span><span>💬 40</span><span>👍 75</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb4-2.fna.fbcdn.net/v/t39.30808-6/546491036_825932196574140_9051270466966260814_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_eui2=AeH_x48ptACBKquWCS5sH00xWKHosWSYnOJYoeixZJic4lEVYJJCjCvWqqthpg4Lz5x-nZv9-o6oELK0wWfxqA5-&_nc_ohc=hx4U9yaCnDkQ7kNvwEacrGJ&_nc_oc=AdnvkcdDGgs_qe24M1AMpzd6U2rPa61Rlrh7tjJJRgq-ZFEtAXolXjtISaAQY983YIE&_nc_zt=23&_nc_ht=scontent.fcmb4-2.fna&_nc_gid=3n2wq16ADtbSpmtmFUMg5A&oh=00_AfbAG5fG-p_tGoibdc9NXjM0hebTwPLnHXd8rY9CQRSNVA&oe=68D3A58F" alt="Photo 4">
+      <div class="photo-overlay"><span>❤️ 140</span><span>💬 55</span><span>👍 100</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t51.75761-15/491446166_18018054542700729_8381498855071284117_n.webp?stp=dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHGE9VHm9vxf_rEcf8LZpit6fvEQx0G2QXp-8RDHQbZBeqJ7XcI0EaDserVK4se8afgSX4XN3ktR1vGUeNmOfzX&_nc_ohc=AbMy5SMoD-0Q7kNvwH3wMU7&_nc_oc=AdnVedz50Gcp52NiViXORt7d63-LtZeqSyt7dUW5VyZRmq3FGWfQKfjM-B2IWApZ9v0&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=l0x7OCXqAsPFbUSGEUrPdQ&oh=00_AfbBNg1Gna0CVt1OPEM_NH9-MHREGXNitdBCHP64Bd5OiA&oe=68D385C7" alt="Photo 5">
+      <div class="photo-overlay"><span>❤️ 90</span><span>💬 25</span><span>👍 70</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t51.75761-15/485014065_18013948592700729_7748756717095747184_n.jpg?stp=dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGXTT3i26Gz9WMU-k3jysdGyqitKyKXYvrKqK0rIpdi-q7gy2U_xI8y_QlR3ezkjeE4cVSmDJJg__B_IJR8uEVq&_nc_ohc=KzRJVgtZvcQQ7kNvwHnQAkK&_nc_oc=AdkmdPGumHUVH3tAr-2IdRxQbeQER_HWyj4oIBIpcATaZsy3I4hCNtW9s7z4wCkLKVs&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=WEJOwkTXlexdOVuO6c6p-w&oh=00_AfY5-zgzfA8ydSP8SR-_ymNfyAQPDXrVjUzo2uN4qeZrwQ&oe=68D375E7" alt="Photo 6">
+      <div class="photo-overlay"><span>❤️ 110</span><span>💬 38</span><span>👍 80</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t51.82787-15/528316392_18030428582700729_4877663860310969614_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHkCjLEhTY_zP8t9amWLpF87fbcQkqZrfLt9txCSpmt8l9Z2jCdtJgPezHqR6UkaAE4P8rMEmzUU2N3R_zl_dO8&_nc_ohc=N3mewOQ1YBsQ7kNvwEx7d89&_nc_oc=AdnOMvE7lKSrIfSg-1svuG8zFvOkldJg8kOudfwMPoH6QjG9hpFnfaNhC5w1z286WHY&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=0Veree-Aiuhhz61xGb9apQ&oh=00_AfasuIMa0ZRVbubidD8KOoW3teEDOJNtaxp1E2xFenltzg&oe=68D3898A" alt="Photo 7">
+      <div class="photo-overlay"><span>❤️ 75</span><span>💬 20</span><span>👍 55</span></div>
+    </div>
+    <div class="photo-card"><img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t39.30808-6/549368637_122096653689036248_4636752523830370703_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFaoZl8XMrWqOVpCUwhUjvwlC_BfbEteBuUL8F9sS14G2SevvzpVNUaatNTAiaKvUYmxKME-w5ok3ZlfpLvWrRK&_nc_ohc=QBL0qCP3MU4Q7kNvwGNagGF&_nc_oc=Adm8ifWJc_0ZW78gqKgWCL_eIbMtbXvwNI4D8-wNaEhUqAFQQS56PoKYblETaiJlS7A&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=1dRmYHRzXAbN2PR-fkyFMw&oh=00_AfaP0YQirIPVUvq7jTwtbqwoJu3z34WdM-t2jNL4cgbe4w&oe=68D39A71" alt="Photo 8">
+      <div class="photo-overlay"><span>❤️ 130</span><span>💬 50</span><span>👍 95</span></div>
+    </div>
+   
+    <div class="photo-card"><img src="https://scontent.fcmb4-2.fna.fbcdn.net/v/t39.30808-6/550444996_122096653701036248_7059813351171136756_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGkV-KdNrw28asSQVYhW9nINay-od6-5NU1rL6h3r7k1cLa8GRkrtOmYUHObzqdxaPCON4M40LEgNpte3yU_WM4&_nc_ohc=JczQOQ0zDd8Q7kNvwGuqdwJ&_nc_oc=AdlTb3e49m8NwTu3XjM91oRWpZPXAvtMf4JqVjN_AaZldJmCxR8synDANc7cqZCi4y4&_nc_zt=23&_nc_ht=scontent.fcmb4-2.fna&_nc_gid=SUcocKn911XeKus4WEET3A&oh=00_AfbQE1dvP077JkaTm1mlDOIoEIF-qpU3BYnFvFkWnIOmaQ&oe=68D39DEC" alt="Photo 10">
+      <div class="photo-overlay"><span>❤️ 150</span><span>💬 60</span><span>👍 110</span></div>
+    </div>
   </div>
+</section>
 
-  <div class="tiktok-wrapper">
-    <blockquote class="tiktok-embed" 
-      cite="https://www.tiktok.com/@dminz0/video/7460176867211922696" 
-      data-video-id="7460176867211922696" 
-      data-autoplay="true" data-mute="true">
-      <section></section>
-    </blockquote>
-  </div>
-</div>
-
-<script async src="https://www.tiktok.com/embed.js"></script>
-
+<section class="photo-section">
+  
 </html>
